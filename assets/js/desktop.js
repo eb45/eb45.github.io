@@ -114,7 +114,13 @@
     { label: "Subsurface sea temp prediction", open: "sea" },
     { label: "Pediatric CXR classification", open: "pediatric" },
     { label: "Autonomous vehicle TTC prediction", open: "ttc" },
+    { label: "Robot basketball", href: "/projects/basketball/" },
   ];
+
+  function go(item) {
+    if (item.href) location.href = item.href;
+    else show(item.open);
+  }
 
   const spot = document.getElementById("spot");
   const spotBtn = document.getElementById("spot-btn");
@@ -133,7 +139,7 @@
       if (i === spotIndex) btn.classList.add("is-on");
       btn.addEventListener("click", () => {
         closeSpot();
-        show(item.open);
+        go(item);
       });
       spotList.appendChild(btn);
     });
@@ -198,7 +204,7 @@
     if (event.key === "Enter" && hits[spotIndex]) {
       event.preventDefault();
       closeSpot();
-      show(hits[spotIndex].open);
+      go(hits[spotIndex]);
     }
   });
 
@@ -224,6 +230,7 @@
       "Subsurface sea temp",
       "Pediatric CXR classification",
       "Autonomous Vehicle TTC prediction",
+      "Robot basketball",
     ],
   };
   const openMap = {
@@ -397,6 +404,10 @@
     if (target === "contact") {
       window.open("https://www.linkedin.com/in/emma-bennett4", "_blank", "noopener");
       return "https://www.linkedin.com/in/emma-bennett4";
+    }
+    if (["basketball", "robot", "robotics", "robot-basketball"].includes(target)) {
+      location.href = "/projects/basketball/";
+      return "opening " + target + "…";
     }
     const id = openMap[target];
     if (id) {

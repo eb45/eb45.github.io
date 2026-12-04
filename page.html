@@ -198,6 +198,22 @@ permalink: /
     <h2>Projects</h2>
     <div class="project-grid">
       <article class="project-card">
+        <figure class="project-thumb">
+          <a href="{{ '/projects/basketball/' | relative_url }}">
+            <img src="{{ '/assets/img/projects/basketball/thumb.jpg' | relative_url }}" alt="Kinova Gen3 Lite arm picking up an orange ball next to a basketball hoop" width="800" height="580">
+          </a>
+        </figure>
+        <div class="project-card-body">
+          <p class="project-course">Intro to Robotics &amp; Automation · Duke University</p>
+          <h3>Robot Basketball</h3>
+          <p class="project-blurb">Programmed a Kinova Gen3 Lite arm to find a ball with an overhead camera, pick it up, and throw it into a hoop. Built in ROS 2 with MoveIt and Gazebo, then run on the physical arm.</p>
+          <p class="project-links">
+            <a href="{{ '/projects/basketball/' | relative_url }}">Detail</a>
+            <a href="https://github.com/eb45/basketball" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </div>
+      </article>
+      <article class="project-card">
         <figure class="project-thumb project-thumb-plm">
           <img src="{{ '/assets/img/projects/plm/wandb-thumb.png' | relative_url }}" alt="Evaluation charts comparing protein language model pooling runs" width="742" height="570">
         </figure>

@@ -1,0 +1,143 @@
+---
+layout: plain
+title: Robot Basketball · Emma Bennett
+description: A Kinova Gen3 Lite arm that finds a ball with an overhead camera, picks it up, and throws it into a hoop. ROS 2, MoveIt, Gazebo.
+permalink: /projects/basketball/
+---
+
+<a class="desk-switch" href="{{ '/desktop/' | relative_url }}">switch to OS mode!</a>
+<nav class="side-nav" aria-label="On this page">
+  <a href="#overview">Overview</a>
+  <a href="#demo">Demo</a>
+  <a href="#system">System</a>
+  <a href="#perception">Perception</a>
+  <a href="#throw">Throw</a>
+</nav>
+
+<article class="plain case">
+  <p class="case-back"><a href="{{ '/' | relative_url }}#projects">← All projects</a></p>
+
+  <header class="case-head" id="overview">
+    <p class="project-course">Intro to Robotics &amp; Automation · Duke University · Fall 2026</p>
+    <h1>Robot Basketball</h1>
+    <p class="case-lede">A Kinova Gen3 Lite arm that finds a ball with an overhead camera, picks it up, winds back over its shoulder, and throws it into a hoop.</p>
+
+    <dl class="case-facts">
+      <div><dt>Robot</dt><dd>Kinova Gen3 Lite (6-DOF)</dd></div>
+      <div><dt>Stack</dt><dd>ROS 2 Jazzy, MoveIt 2, Gazebo, OpenCV</dd></div>
+      <div><dt>Sensing</dt><dd>Overhead RGB camera, Intel RealSense depth</dd></div>
+      <div><dt>Team</dt><dd><span class="nowrap">Emma Bennett</span>, <span class="nowrap">Edwin Ma</span>, <span class="nowrap">Ari Posner</span>, <span class="nowrap">Lily Zheng</span>, <span class="nowrap">Nina Ganeshan</span></dd></div>
+    </dl>
+
+    <p class="links">
+      <a href="https://github.com/eb45/basketball" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#demo">Watch the demo</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Goal</h2>
+    <p>Program a Kinova robot arm to find a ball on the table, pick it up, and throw it into a hoop on its own.</p>
+    <p>Before starting, our team set three levels of success:</p>
+    <div class="case-table-wrap">
+      <table class="case-table case-tiers">
+        <thead><tr><th>Level</th><th>Ball position</th><th>Into the hoop by</th></tr></thead>
+        <tbody>
+          <tr class="is-hit"><td>A</td><td>Random spot on the table</td><td>Throwing</td></tr>
+          <tr><td>B</td><td>Random spot on the table</td><td>Dropping it in</td></tr>
+          <tr><td>C</td><td>One fixed spot</td><td>Dropping it in</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="case-note">We reached level A in simulation.</p>
+  </section>
+
+  <section id="demo">
+    <h2>Demo</h2>
+    <div class="case-videos">
+      <figure class="shot case-video">
+        <video controls muted playsinline preload="metadata" poster="{{ '/assets/img/projects/basketball/sim-poster.jpg' | relative_url }}" width="1600" height="920">
+          <source src="{{ '/assets/video/basketball/sim.mp4' | relative_url }}" type="video/mp4">
+        </video>
+        <figcaption>Simulation (Gazebo): the arm finds the ball with the overhead camera (top right shows the computer vision detecting the ball), picks it up, winds up, and throws.</figcaption>
+      </figure>
+      <figure class="shot case-video">
+        <video controls muted playsinline preload="metadata" poster="{{ '/assets/img/projects/basketball/real-poster.jpg' | relative_url }}" width="1280" height="720">
+          <source src="{{ '/assets/video/basketball/real-arm.mp4' | relative_url }}" type="video/mp4">
+        </video>
+        <figcaption>Physical Kinova Gen3 Lite in the lab, running the same pick and overhead throw.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="system">
+    <h2>System overview</h2>
+    <p>The project is a ROS 2 package (<code>basketball_moveit</code>) that runs in the course’s Docker image. Each step is its own node, so perception and planning can be tested on their own.</p>
+
+    <ol class="case-flow" aria-label="Pipeline">
+      <li><span>1</span><strong>Overhead camera</strong><em>RGB image, plus depth on the real arm</em></li>
+      <li><span>2</span><strong>Ball detector</strong><em>HSV mask → pixel → base_link (x, y, z)</em></li>
+      <li><span>3</span><strong>Pick</strong><em>MoveIt plans a top-down grasp</em></li>
+      <li><span>4</span><strong>Throw planner</strong><em>Wind-up, sweep, release point</em></li>
+      <li><span>5</span><strong>Release</strong><em>Let go mid-swing to send the ball into the hoop</em></li>
+    </ol>
+
+    <div class="case-table-wrap">
+      <table class="case-table">
+        <thead><tr><th>Node</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>spawn_overhead_camera</code></td><td>Adds a top-down camera above the table in Gazebo.</td></tr>
+          <tr><td><code>ball_detector</code></td><td>Finds the ball and publishes <code>/ball_position</code>, an RViz marker, and an annotated debug image.</td></tr>
+          <tr><td><code>spawn_hoop</code></td><td>Adds the hoop and backboard to Gazebo and to MoveIt’s planning scene, plus a ball the gripper can hold and let go of.</td></tr>
+          <tr><td><code>toss</code></td><td>Grabs the ball, plans the throw, and runs it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="perception">
+    <h2>Perception</h2>
+    <p>The ball is orange, so the detector looks for orange pixels in the camera image, cleans up the noise, and treats the biggest orange spot as the ball.</p>
+    <p>Next it converts the ball’s spot in the image into a real position on the table that the arm can reach. Because the camera looks straight down, each spot in the image matches one point on the table.</p>
+    <figure class="shot case-figure">
+      <img src="{{ '/assets/img/projects/basketball/ball-detection.jpg' | relative_url }}" alt="Overhead camera view in simulation: the orange ball is circled in green and labeled with its table position, x = 0.24, y = −0.25" width="795" height="582" loading="lazy">
+      <figcaption>Overhead camera view in simulation. The detector circles the ball and labels its position on the table in meters.</figcaption>
+    </figure>
+    <p>On the physical arm we used an Intel RealSense camera, which also measures depth. It sees the near surface of the ball, so the detector adds the ball’s radius to get its center. It only uses depth from the middle of the ball, because readings near the edges are less reliable.</p>
+  </section>
+
+  <section id="throw">
+    <h2>Planning the throw</h2>
+    <p>After a top-down grasp, the shoulder, elbow, and wrist swing together from a wind-up pose behind the shoulder to a follow-through pose, in a vertical plane that the base joint turns toward the hoop.</p>
+    <p>For every point along that arc, forward kinematics gives where the ball is and how fast it’s moving. Projectile motion gives the speed it needs to drop through the rim. The planner picks the release point where:</p>
+    <ul>
+      <li>the fastest joint stays at or under 1.0 rad/s, the real Gen3 Lite’s limit (the URDF allows 1.6 rad/s, which works only in simulation);</li>
+      <li>the arm is collision-free and the ball clears the table, the rim, and the backboard;</li>
+      <li>the hand stops without running into the ball after it lets go.</li>
+    </ul>
+    <p>The sweep is a hand-built speed-up, hold, brake trajectory, not one MoveIt plans, so these checks stand in for MoveIt’s collision checking.</p>
+  </section>
+
+  <section>
+    <h2>What I learned</h2>
+    <ul>
+      <li>Build the hardware limits into the planner from the start. Capping joint speed at the real arm’s limit changed which throws were possible.</li>
+      <li>Simulation hides timing. A gripper that opens instantly in Gazebo takes real time on hardware, and that delay decides where the ball goes.</li>
+      <li>Small, separate nodes with a dry-run mode made it possible to debug perception and planning without risking the arm.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Technologies used</h2>
+    <ul class="tech-chips">
+      <li>Python</li>
+      <li>ROS 2 Jazzy</li>
+      <li>MoveIt 2</li>
+      <li>Gazebo</li>
+      <li>OpenCV</li>
+      <li>Intel RealSense</li>
+      <li>Kinova Gen3 Lite</li>
+      <li>Docker</li>
+    </ul>
+  </section>
+</article>
