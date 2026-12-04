@@ -114,7 +114,7 @@
     { label: "Subsurface sea temp prediction", open: "sea" },
     { label: "Pediatric CXR classification", open: "pediatric" },
     { label: "Autonomous vehicle TTC prediction", open: "ttc" },
-    { label: "Robot basketball", href: "/projects/basketball/" },
+    { label: "Kinova Basketball Robot", href: "/projects/basketball/" },
   ];
 
   function go(item) {
@@ -230,7 +230,7 @@
       "Subsurface sea temp",
       "Pediatric CXR classification",
       "Autonomous Vehicle TTC prediction",
-      "Robot basketball",
+      "Kinova Basketball Robot",
     ],
   };
   const openMap = {
@@ -405,7 +405,7 @@
       window.open("https://www.linkedin.com/in/emma-bennett4", "_blank", "noopener");
       return "https://www.linkedin.com/in/emma-bennett4";
     }
-    if (["basketball", "robot", "robotics", "robot-basketball"].includes(target)) {
+    if (["basketball", "kinova", "robot", "robotics", "robot-basketball"].includes(target)) {
       location.href = "/projects/basketball/";
       return "opening " + target + "…";
     }
