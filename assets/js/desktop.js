@@ -220,6 +220,7 @@
       "Infra/Data  Apache Kafka, Apache Pinot, Grafana, Databricks, Apache Spark, Azure, Docker, OpenTelemetry",
       "Hardware    PCB Design, CAD, SolidWorks, Altium Designer, MoTeC M1 Tune, MoTeC Display Creator, MoTeC i2 Pro",
       "Platforms   GitHub, Jupyter, Linux, Windows",
+      "Robotics    ROS 2, MoveIt 2, Gazebo, OpenCV, Intel RealSense",
     ].join("\n"),
   };
   const listings = {
