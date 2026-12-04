@@ -99,11 +99,30 @@ permalink: /projects/basketball/
     <h2>Perception</h2>
     <p>The ball is orange, so the detector looks for orange pixels in the camera image, cleans up the noise, and treats the biggest orange spot as the ball.</p>
     <p>Next it converts the ball’s spot in the image into a real position on the table that the arm can reach. Because the camera looks straight down, each spot in the image matches one point on the table.</p>
-    <figure class="shot case-figure">
-      <img src="{{ '/assets/img/projects/basketball/ball-detection.jpg' | relative_url }}" alt="Overhead camera view in simulation: the orange ball is circled in green and labeled with its table position, x = 0.24, y = −0.25" width="795" height="582" loading="lazy">
-      <figcaption>Overhead camera view in simulation. The detector circles the ball and labels its position on the table in meters.</figcaption>
+    <figure class="shot case-panels-fig">
+      <div class="case-panels">
+        <figure class="shot">
+          <img src="{{ '/assets/img/projects/basketball/perception-1-camera.jpg' | relative_url }}" alt="Overhead camera image in simulation: the table, the arm at the bottom, and an orange ball to the right" width="960" height="718" loading="lazy">
+          <figcaption><span>1</span> Camera image</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="{{ '/assets/img/projects/basketball/perception-2-mask.png' | relative_url }}" alt="Mask: black everywhere except a white disk where the ball is" width="960" height="718" loading="lazy">
+          <figcaption><span>2</span> Orange pixels, cleaned up</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="{{ '/assets/img/projects/basketball/perception-3-detected.jpg' | relative_url }}" alt="The same camera image with the ball circled in green and labeled x = 0.24, y = −0.20" width="960" height="718" loading="lazy">
+          <figcaption><span>3</span> Ball found, with its table position</figcaption>
+        </figure>
+      </div>
+      <figcaption>Overhead camera view in simulation. The mask keeps only the orange pixels; the biggest blob in it is the ball, and its center is converted to a position on the table in meters.</figcaption>
     </figure>
     <p>On the physical arm we used an Intel RealSense camera, which also measures depth. It sees the near surface of the ball, so the detector adds the ball’s radius to get its center. It only uses depth from the middle of the ball, because readings near the edges are less reliable.</p>
+    <figure class="shot case-video case-clip">
+      <video autoplay loop muted playsinline controls preload="metadata" poster="{{ '/assets/img/projects/basketball/real-detection-poster.jpg' | relative_url }}" width="1280" height="720" aria-label="Lab monitor showing the RealSense camera feed: as a hand moves the orange ball on the table, a green circle follows it and its x and y position updates">
+        <source src="{{ '/assets/video/basketball/real-detection.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <figcaption>Live detection on the physical setup. As the ball moves on the table, the RealSense feed on the monitor circles it and updates its position; the detector’s log scrolls on the right.</figcaption>
+    </figure>
   </section>
 
   <section id="throw">

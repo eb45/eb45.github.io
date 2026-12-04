@@ -1074,3 +1074,29 @@ body.lightbox-on { overflow: hidden; }
 .case-figure { max-width: 30rem; margin: 1rem 0 1.2rem; }
 
 .case-figure figcaption { font-size: 0.85rem; line-height: 1.45; }
+
+/* Perception: three panels side by side (camera → mask → detected) */
+.case-panels-fig { margin: 1rem 0 1.2rem; }
+
+.case-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.case-panels .shot { margin: 0; }
+
+.case-panels .shot img { max-width: 100%; border: 1px solid rgba(76, 85, 68, 0.35); }
+
+.case-panels .shot figcaption { font-size: 0.78rem; }
+
+.case-panels figcaption span { font-weight: 600; color: var(--olive-deep); margin-right: 0.2rem; }
+
+.case-panels-fig > figcaption { max-width: 44rem; margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.45; }
+
+@media (max-width: 620px) {
+  .case-panels { grid-template-columns: 1fr; }
+}
+
+/* A single clip inside a text section: medium width, with breathing room. */
+.case-clip { max-width: 36rem; margin: 1rem 0 1.2rem; }
