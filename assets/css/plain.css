@@ -56,8 +56,8 @@ body {
 
 .desk-switch {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  right: 1.15rem;
+  bottom: 0.65rem;
   z-index: 20;
   display: inline-block;
   overflow: hidden;
@@ -847,6 +847,7 @@ body.lightbox-on { overflow: hidden; }
   .desk-switch {
     top: 0.42rem;
     right: 0.55rem;
+    bottom: auto;
   }
 
   .plain {
