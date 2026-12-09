@@ -54,6 +54,8 @@ permalink: /projects/basketball/
 
   <section id="demo">
     <h2>Demo</h2>
+
+    <h3 class="case-sub">Simulation</h3>
     <div class="case-videos">
       <figure class="shot case-video">
         <video controls muted playsinline preload="metadata" poster="{{ '/assets/img/projects/basketball/sim-poster.jpg' | relative_url }}" width="1600" height="920">
@@ -61,6 +63,14 @@ permalink: /projects/basketball/
         </video>
         <figcaption>Simulation (Gazebo): the arm finds the ball with the overhead camera (top right shows the computer vision detecting the ball), picks it up, winds up, and throws.</figcaption>
       </figure>
+      <figure class="shot case-video case-clip">
+        <img src="{{ '/assets/img/projects/basketball/toss.gif' | relative_url }}" alt="Simulated arm on a basketball court picks up the orange ball, swings it overhead, and throws it toward the hoop" width="640" height="600" loading="lazy">
+        <figcaption>A full toss in simulation, at 3x speed.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="case-sub">Physical arm</h3>
+    <div class="case-videos">
       <figure class="shot case-video">
         <video controls muted playsinline preload="metadata" poster="{{ '/assets/img/projects/basketball/real-poster.jpg' | relative_url }}" width="1280" height="720">
           <source src="{{ '/assets/video/basketball/real-arm.mp4' | relative_url }}" type="video/mp4">
