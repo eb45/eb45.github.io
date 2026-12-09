@@ -8,6 +8,7 @@ permalink: /projects/basketball/
 <a class="desk-switch" href="{{ '/desktop/' | relative_url }}">switch to OS mode!</a>
 <nav class="side-nav" aria-label="On this page">
   <a href="#overview">Overview</a>
+  <a href="#contribution">What I worked on</a>
   <a href="#demo">Demo</a>
   <a href="#system">System</a>
   <a href="#perception">Perception</a>
@@ -50,6 +51,18 @@ permalink: /projects/basketball/
       </table>
     </div>
     <p class="case-note">We reached level A in simulation and on the physical arm.</p>
+  </section>
+
+  <section id="contribution">
+    <h2>What I worked on</h2>
+    <ul>
+      <li>Wrote the <code>ball_detector</code> ROS 2 node in Python and OpenCV to find the ball in the overhead camera image.</li>
+      <li>Detected the ball with an HSV color threshold, morphological cleanup, and a circle fit to the largest orange region.</li>
+      <li>Converted the ball’s pixel position to table coordinates in simulation with a pinhole camera model.</li>
+      <li>Added Intel RealSense support for the physical arm, using depth from the center of the ball to estimate its 3D position.</li>
+      <li>Published the position, an RViz marker, and an annotated debug image so detection could be tested on its own.</li>
+      <li>Wrote the instructions for running the toss on the physical arm.</li>
+    </ul>
   </section>
 
   <section id="demo">
