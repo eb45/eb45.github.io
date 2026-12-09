@@ -15,6 +15,7 @@
     projects: "C:\\EMMA\\projects",
     sea: "C:\\EMMA\\projects\\sea-temp",
     pediatric: "C:\\EMMA\\projects\\pediatric",
+    snn: "C:\\EMMA\\projects\\snn-recurrence",
     ttc: "C:\\EMMA\\projects\\ttc",
     work: "C:\\EMMA\\experience",
     skills: "C:\\EMMA\\skills",
@@ -110,11 +111,12 @@
   const projects = [
     { label: "Work experience", open: "work" },
     { label: "Skills", open: "skills" },
+    { label: "Kinova Basketball Robot", href: "/projects/basketball/" },
+    { label: "Spiking network recurrence", open: "snn" },
     { label: "Pooling benchmarking for PLMs", open: "plm" },
     { label: "Subsurface sea temp prediction", open: "sea" },
     { label: "Pediatric CXR classification", open: "pediatric" },
     { label: "Autonomous vehicle TTC prediction", open: "ttc" },
-    { label: "Kinova Basketball Robot", href: "/projects/basketball/" },
   ];
 
   function go(item) {
@@ -227,11 +229,12 @@
     "": [".profile", "hobbies/", "projects/", "skills"],
     hobbies: ["running", "reading", "baking", "playing piano", "playing guitar"],
     projects: [
+      "Kinova Basketball Robot",
+      "Spiking network recurrence",
       "Pooling benchmarking for PLMs",
       "Subsurface sea temp",
       "Pediatric CXR classification",
       "Autonomous Vehicle TTC prediction",
-      "Kinova Basketball Robot",
     ],
   };
   const openMap = {
@@ -243,6 +246,8 @@
     "sea-temp": "sea",
     pediatric: "pediatric",
     cxr: "pediatric",
+    snn: "snn",
+    neuromorphic: "snn",
     ttc: "ttc",
     about: "me",
     me: "me",

@@ -240,6 +240,7 @@ a:hover { color: var(--olive); }
 .sea-face,
 .pediatric-face,
 .ttc-face,
+.snn-face,
 .plm-face,
 .bball-face {
   display: grid;
@@ -254,6 +255,7 @@ a:hover { color: var(--olive); }
 .sea-face img,
 .pediatric-face img,
 .ttc-face img,
+.snn-face img,
 .plm-face img,
 .bball-face img {
   display: block;

@@ -214,8 +214,23 @@ permalink: /
         </div>
       </article>
       <article class="project-card">
+        <figure class="project-thumb">
+          <img src="{{ '/assets/img/projects/snn/poster-thumb.jpg' | relative_url }}" alt="Section of the ECE 662 poster: motivation, event-camera gesture datasets, and the start of the method, next to the Result 1 and Result 2 charts" width="800" height="470">
+        </figure>
+        <div class="project-card-body">
+          <p class="project-course">ECE 662 · Neuromorphic Computing &amp; ML Acceleration · graduate-level</p>
+          <h3>Learned Recurrence in Spiking Neural Networks</h3>
+          <p class="project-blurb">Investigated whether spiking neural networks need learned recurrence to remember the order of gestures seen by an event camera. Learned recurrence won on order-dependent gestures (86.3% vs. 57.8%), while anchoring it traded a few points for better memory through pauses.</p>
+          <p class="project-links">
+            <a href="https://github.com/eb45/ece662-snn-recurrence" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="{{ '/assets/docs/snn-recurrence-paper.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Paper</a>
+            <button type="button" class="text-link" data-lightbox="{{ '/assets/img/projects/snn/poster-full.jpg' | relative_url }}" aria-label="View ECE 662 poster full screen">Poster</button>
+          </p>
+        </div>
+      </article>
+      <article class="project-card">
         <figure class="project-thumb project-thumb-plm">
-          <img src="{{ '/assets/img/projects/plm/wandb-thumb.png' | relative_url }}" alt="Evaluation charts comparing protein language model pooling runs" width="742" height="570">
+          <img src="{{ '/assets/img/projects/plm/pipeline-thumb.png' | relative_url }}" alt="Diagram of the pipeline: a protein sequence becomes per-residue token embeddings, a pooling step (mean, max, top-k, light attention, SWE, bag-of-mers) turns them into one vector, and that vector predicts fitness" width="1590" height="645">
         </figure>
         <div class="project-card-body">
           <p class="project-course">Independent research · Duke University School of Medicine</p>
